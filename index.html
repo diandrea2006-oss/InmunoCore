@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InmunoCore | Atlas didáctico de inmunodeficiencias</title>
+  <style>
+    :root{
+      --bg:#f8fbff; --card:#ffffff; --ink:#1f2a44; --muted:#61708a;
+      --blue:#7ec8e3; --pink:#f8b4c8; --lav:#cdb4db; --mint:#a8e6cf;
+      --yellow:#ffe39f; --red:#ff7b7b; --line:#dfe8f5;
+      --shadow:0 18px 45px rgba(54,79,120,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:
+      radial-gradient(circle at top left, rgba(126,200,227,.35), transparent 35%),
+      radial-gradient(circle at 80% 10%, rgba(248,180,200,.35), transparent 30%),
+      var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    .nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(248,251,255,.78);border-bottom:1px solid var(--line)}
+    .nav-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:14px 20px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:900}
+    .logo-mark{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--pink));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .links{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+    .links a{font-size:13px;padding:8px 10px;border-radius:999px;color:var(--muted)}
+    .links a:hover{background:#fff;color:var(--ink)}
+    .hero{max-width:1180px;margin:0 auto;padding:58px 20px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+    .badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:13px;box-shadow:var(--shadow)}
+    h1{font-size:clamp(38px,6vw,76px);line-height:.92;margin:18px 0 14px;letter-spacing:-2px}
+    .lead{font-size:18px;color:var(--muted);line-height:1.7;max-width:720px}
+    .hero-card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:34px;padding:24px;box-shadow:var(--shadow)}
+    .bubble-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .bubble{min-height:130px;border-radius:26px;padding:18px;border:1px solid rgba(255,255,255,.7)}
+    .b1{background:linear-gradient(135deg,#e8f8ff,#fff)}
+    .b2{background:linear-gradient(135deg,#ffe8f0,#fff)}
+    .b3{background:linear-gradient(135deg,#f0e7ff,#fff)}
+    .b4{background:linear-gradient(135deg,#e8fff5,#fff)}
+    .bubble small{color:var(--muted);text-transform:uppercase;font-weight:800;font-size:11px;letter-spacing:.09em}
+    .bubble strong{display:block;font-size:28px;margin-top:10px}
+    .section{max-width:1180px;margin:0 auto;padding:40px 20px}
+    .title-row{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+    h2{font-size:clamp(28px,4vw,44px);margin:0;letter-spacing:-1px}
+    .sub{color:var(--muted);line-height:1.6;max-width:780px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 10px;font-size:21px}
+    .card p,.card li{color:var(--muted);line-height:1.55}
+    .pill{display:inline-flex;align-items:center;gap:7px;background:#f4f7fb;border:1px solid var(--line);padding:7px 10px;border-radius:999px;font-weight:800;font-size:12px;color:#4b5d78}
+    .warning-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    label.check{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:12px;border-radius:16px;color:var(--muted);cursor:pointer}
+    input[type=checkbox]{accent-color:#7ec8e3;transform:scale(1.2);margin-top:3px}
+    .score{font-size:44px;font-weight:900}
+    .result{padding:16px;border-radius:20px;background:#f4f9ff;border:1px solid var(--line);margin-top:12px}
+    .catalog{display:grid;grid-template-columns:300px 1fr;gap:18px}
+    .filters{position:sticky;top:88px;align-self:start}
+    input,select,button{font:inherit}
+    .input{width:100%;border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:#fff;color:var(--ink);outline:none}
+    .entity{display:flex;gap:16px;align-items:flex-start;margin-bottom:12px}
+    .avatar{min-width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--pink));display:grid;place-items:center;font-weight:900}
+    .tag{display:inline-block;background:#eef7ff;color:#45627e;padding:5px 8px;border-radius:999px;font-size:12px;font-weight:800;margin:4px 4px 0 0}
+    .case-box{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px}
+    .vignette{font-size:17px;line-height:1.65;color:#47566d}
+    .option{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+    .option:hover{border-color:#9bd6ea;background:#f7fcff}
+    .feedback{margin-top:12px;padding:16px;border-radius:20px;border:1px solid var(--line);background:#fff}
+    .btn{border:0;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,var(--blue),var(--pink));color:#1f2a44;font-weight:900;cursor:pointer;box-shadow:var(--shadow)}
+    .btn.secondary{background:#fff;border:1px solid var(--line);box-shadow:none}
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .step{padding:18px;border-radius:24px;background:#fff;border:1px solid var(--line)}
+    .step b{font-size:34px;color:#8fb7dc}
+    footer{max-width:1180px;margin:50px auto 20px;padding:20px;color:var(--muted);font-size:13px}
+    @media(max-width:900px){.hero,.catalog,.case-box{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.warning-list{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.links{display:none}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo"><div class="logo-mark">🧬</div> InmunoCore</div>
+      <div class="links">
+        <a href="#panorama">Panorama</a><a href="#alertas">10 señales</a><a href="#catalogo">Catálogo</a>
+        <a href="#algoritmo">Algoritmo</a><a href="#simulacro">Simulacro</a><a href="#quiz">Quiz</a><a href="#referencias">Referencias</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="badge">✨ Prototipo educativo · Facultad de Medicina</span>
+      <h1>Aprende a sospechar inmunodeficiencias sin perderte.</h1>
+      <p class="lead">InmunoCore es una herramienta didáctica para estudiantes y personas interesadas en medicina. Resume señales de alarma, categorías clínicas, abordaje inicial y simulacros tipo caso clínico. No sustituye valoración médica.</p>
+      <p><a class="btn" href="#simulacro">Empezar simulacro</a> <a class="btn secondary" href="#alertas">Revisar señales</a></p>
+    </div>
+    <div class="hero-card">
+      <div class="bubble-grid">
+        <div class="bubble b1"><small>Sospecha</small><strong>≥ 2</strong><p>señales de alarma → evaluar</p></div>
+        <div class="bubble b2"><small>Primera línea</small><strong>BH + Ig</strong><p>IgG, IgA, IgM, IgE</p></div>
+        <div class="bubble b3"><small>Clave</small><strong>Fenotipo</strong><p>infecciones + edad + familia</p></div>
+        <div class="bubble b4"><small>Meta</small><strong>Referir</strong><p>temprano a inmunología</p></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="panorama">
+    <div class="title-row"><div><h2>Panorama clínico rápido</h2><p class="sub">Las inmunodeficiencias primarias, también llamadas errores innatos de la inmunidad, pueden presentarse con infecciones recurrentes, infecciones graves, autoinmunidad, inflamación persistente, alergia intensa o neoplasias.</p></div></div>
+    <div class="grid">
+      <article class="card"><span class="pill">🦠 Anticuerpos</span><h3>Infecciones sinopulmonares</h3><p>Otitis, sinusitis, neumonías recurrentes, bronquiectasias o mala respuesta a vacunas sugieren defectos humorales como XLA o IDCV.</p></article>
+      <article class="card"><span class="pill">🧫 Linfocitos T</span><h3>Infecciones oportunistas</h3><p>Candidiasis persistente, diarrea crónica, falla para crecer, virus graves o infecciones por oportunistas obligan a descartar inmunodeficiencia combinada.</p></article>
+      <article class="card"><span class="pill">🔥 Fagocitos</span><h3>Abscesos y catalasa +</h3><p>Abscesos profundos, neumonía complicada o infecciones por Staphylococcus, Serratia, Burkholderia o Aspergillus orientan a defectos de fagocitos.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="alertas">
+    <div class="title-row"><div><h2>Detector de 10 señales de alarma</h2><p class="sub">Marca lo que cumple el paciente. Este tamiz ayuda a decidir si se necesita evaluación inmunológica formal.</p></div><div class="card"><div class="score" id="score">0</div><div>señales positivas</div></div></div>
+    <div class="card">
+      <div class="warning-list" id="warningList"></div>
+      <div id="riskResult" class="result">Bajo riesgo por ahora. Mantener vigilancia clínica si no hay datos graves.</div>
+    </div>
+  </section>
+
+  <section class="section" id="catalogo">
+    <div class="title-row"><div><h2>Catálogo didáctico por patrón clínico</h2><p class="sub">Busca por enfermedad, gen o pista clínica. Sirve para estudiar y para razonar el diagnóstico diferencial.</p></div></div>
+    <div class="catalog">
+      <aside class="card filters">
+        <h3>Filtros</h3>
+        <input class="input" id="search" placeholder="Ej. XLA, BTK, abscesos..." />
+        <br><br>
+        <select class="input" id="group">
+          <option value="Todas">Todas</option><option>Anticuerpos</option><option>Combinadas</option><option>Fagocitos</option><option>Complemento</option><option>Regulación inmune</option>
+        </select>
+      </aside>
+      <div id="entityList"></div>
+    </div>
+  </section>
+
+  <section class="section" id="algoritmo">
+    <div class="title-row"><div><h2>Algoritmo mental para no bloquearte</h2><p class="sub">Úsalo como ruta de exposición o como checklist clínico.</p></div></div>
+    <div class="timeline">
+      <div class="step"><b>1</b><h3>Identifica patrón</h3><p>¿Bacterias encapsuladas, oportunistas, abscesos, Neisseria, autoinmunidad?</p></div>
+      <div class="step"><b>2</b><h3>Pide básicos</h3><p>BH con diferencial, IgG/IgA/IgM/IgE, complemento CH50/AH50, VIH según contexto.</p></div>
+      <div class="step"><b>3</b><h3>Confirma función</h3><p>Respuesta a vacunas, subpoblaciones T/B/NK, DHR para fagocitos, estudios genéticos.</p></div>
+      <div class="step"><b>4</b><h3>Actúa temprano</h3><p>Trata infecciones, evita vacunas vivas si sospecha combinada grave y refiere a inmunología.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="simulacro">
+    <div class="title-row"><div><h2>Simulacro de casos clínicos</h2><p class="sub">Lee el caso, elige la mejor sospecha o conducta y revisa la retroalimentación.</p></div><button class="btn secondary" onclick="resetCases()">Reiniciar</button></div>
+    <div class="case-box">
+      <article class="card">
+        <span class="pill" id="caseCount"></span>
+        <h3 id="caseTitle"></h3>
+        <p class="vignette" id="caseText"></p>
+      </article>
+      <article class="card">
+        <h3>¿Qué harías?</h3>
+        <div id="options"></div>
+        <div id="caseFeedback" class="feedback">Elige una opción para ver explicación.</div>
+        <br><button class="btn" onclick="nextCase()">Siguiente caso</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="title-row"><div><h2>Quiz express para estudiar</h2><p class="sub">Preguntas rápidas de memoria clínica.</p></div></div>
+    <div class="grid" id="quizGrid"></div>
+  </section>
+
+  <section class="section" id="referencias">
+    <div class="card">
+      <h2>Referencias base</h2>
+      <p>Este prototipo debe acompañarse de bibliografía en tu entrega final. Puedes citar: Jeffrey Modell Foundation / info4pi, Immune Deficiency Foundation, FUMENI, IUIS classification of inborn errors of immunity y guías clínicas de inmunoglobulina. La información aquí es educativa y debe verificarse con tu docente y fuentes clínicas actualizadas.</p>
+    </div>
+  </section>
+
+  <footer>InmunoCore · Prototipo académico · No sustituye diagnóstico, tratamiento ni juicio clínico profesional.</footer>
+
+  <script>
+    const warnings=[
+      "≥ 4 otitis en un año","≥ 2 sinusitis graves en un año","≥ 2 meses con antibióticos con poca respuesta","≥ 2 neumonías en un año","Falla para crecer o bajo peso persistente","Abscesos profundos o recurrentes","Candidiasis oral/cutánea persistente","Necesidad de antibióticos IV","≥ 2 infecciones profundas/septicemia","Historia familiar de inmunodeficiencia"
+    ];
+    const list=document.getElementById("warningList");
+    warnings.forEach((w,i)=>{list.innerHTML+=`<label class="check"><input type="checkbox" onchange="updateRisk()"> <span>${w}</span></label>`});
+    function updateRisk(){
+      const n=[...document.querySelectorAll('#warningList input')].filter(x=>x.checked).length;
+      score.textContent=n;
+      riskResult.innerHTML=n>=2?`<b>Alerta:</b> con ${n} señales positivas se recomienda evaluación inmunológica formal y referencia según gravedad.`:`Bajo riesgo por ahora. Si hay infección grave, oportunista o historia familiar, evalúa aunque sean menos de 2.`;
+    }
+
+    const entities=[
+      {name:"Agammaglobulinemia ligada al X", group:"Anticuerpos", gene:"BTK", clues:"niño varón, infecciones bacterianas después de 6 meses, Ig muy bajas, células B bajas", tx:"Inmunoglobulina de reemplazo + manejo de infecciones."},
+      {name:"Inmunodeficiencia común variable", group:"Anticuerpos", gene:"varios", clues:"adolescente/adulto joven, sinusitis/neumonía recurrente, autoinmunidad, bronquiectasias, IgG baja", tx:"Inmunoglobulina si hay infecciones/repuesta vacunal deficiente."},
+      {name:"SCID", group:"Combinadas", gene:"IL2RG, ADA, RAG, otros", clues:"lactante con candidiasis, diarrea crónica, falla para crecer, infecciones oportunistas", tx:"Urgencia: aislamiento protector, evitar vacunas vivas, profilaxis y trasplante/terapia específica."},
+      {name:"Enfermedad granulomatosa crónica", group:"Fagocitos", gene:"CYBB y otros", clues:"abscesos, neumonía, Serratia, Burkholderia, Aspergillus, prueba DHR alterada", tx:"Profilaxis antimicrobiana, IFN-γ en seleccionados, trasplante en casos graves."},
+      {name:"Deficiencia de complemento terminal", group:"Complemento", gene:"C5-C9", clues:"Neisseria recurrente, CH50 bajo", tx:"Vacunación meningococo/neumococo, antibióticos según riesgo."},
+      {name:"Deficiencia de CTLA-4/LRBA", group:"Regulación inmune", gene:"CTLA4/LRBA", clues:"autoinmunidad, enteropatía, linfoproliferación, hipogammaglobulinemia", tx:"Manejo por inmunología; abatacept puede considerarse en contextos específicos."}
+    ];
+    function renderEntities(){
+      const q=search.value.toLowerCase(), g=group.value;
+      entityList.innerHTML="";
+      entities.filter(e=>(g==="Todas"||e.group===g) && JSON.stringify(e).toLowerCase().includes(q)).forEach(e=>{
+        entityList.innerHTML+=`<article class="card entity"><div class="avatar">${e.group[0]}</div><div><h3>${e.name}</h3><span class="tag">${e.group}</span><span class="tag">${e.gene}</span><p><b>Pistas:</b> ${e.clues}</p><p><b>Conducta:</b> ${e.tx}</p></div></article>`;
+      });
+    }
+    search.oninput=renderEntities; group.onchange=renderEntities; renderEntities();
+
+    const cases=[
+      {t:"Caso 1 · Lactante grave", v:"Niño de 5 meses con diarrea crónica, candidiasis oral persistente, neumonía por Pneumocystis y pérdida de peso. Recibió vacuna BCG al nacer.", o:["Deficiencia selectiva de IgA","SCID / inmunodeficiencia combinada grave","Deficiencia de C5-C9"], a:1, f:"Correcto: la combinación de infecciones oportunistas, falla para crecer y candidiasis persistente en lactante sugiere SCID. Evitar vacunas vivas y referir urgente."},
+      {t:"Caso 2 · Varón con bacterias encapsuladas", v:"Niño de 14 meses con 3 neumonías, otitis recurrentes, amígdalas pequeñas, IgG/IgA/IgM muy bajas y linfocitos B casi ausentes.", o:["XLA por BTK","Enfermedad granulomatosa crónica","Déficit de complemento"], a:0, f:"Correcto: varón, inicio después de perder IgG materna, infecciones bacterianas e Ig/células B bajas orientan a XLA."},
+      {t:"Caso 3 · Abscesos raros", v:"Adolescente con abscesos hepáticos, neumonía complicada por Aspergillus y antecedente de Serratia. Nitroazul de tetrazolio/DHR alterado.", o:["Enfermedad granulomatosa crónica","IDCV","Deficiencia de IgA"], a:0, f:"Correcto: infecciones por catalasa positivos y DHR alterado sugieren defecto de estallido respiratorio."},
+      {t:"Caso 4 · Adulto joven", v:"Mujer de 23 años con sinusitis y neumonías repetidas, bronquiectasias, plaquetas bajas autoinmunes e IgG/IgA bajas.", o:["IDCV","SCID","Deficiencia de C9"], a:0, f:"Correcto: IDCV puede debutar en adolescentes/adultos con infecciones sinopulmonares, autoinmunidad y niveles bajos de inmunoglobulinas."},
+      {t:"Caso 5 · Neisseria recurrente", v:"Paciente con dos episodios de meningococcemia. Inmunoglobulinas normales, BH normal, CH50 muy bajo.", o:["Deficiencia de complemento terminal","XLA","Hiper-IgE"], a:0, f:"Correcto: infecciones recurrentes por Neisseria con CH50 bajo sugieren deficiencia de complemento terminal."}
+    ];
+    let ci=0, correct=0;
+    function loadCase(){
+      const c=cases[ci]; caseCount.textContent=`${ci+1}/${cases.length} · aciertos ${correct}`; caseTitle.textContent=c.t; caseText.textContent=c.v; caseFeedback.textContent="Elige una opción para ver explicación.";
+      options.innerHTML=""; c.o.forEach((op,i)=> options.innerHTML+=`<button class="option" onclick="answerCase(${i})">${op}</button>`);
+    }
+    function answerCase(i){ const c=cases[ci]; if(i===c.a){correct++; caseFeedback.innerHTML=`✅ ${c.f}`;} else {caseFeedback.innerHTML=`❌ Ibas bien, pero revisa el patrón. ${c.f}`;} caseCount.textContent=`${ci+1}/${cases.length} · aciertos ${correct}`; }
+    function nextCase(){ci=(ci+1)%cases.length;loadCase()}
+    function resetCases(){ci=0;correct=0;loadCase()}
+    loadCase();
+
+    const quiz=[
+      ["¿Qué laboratorio básico pedirías primero?","BH con diferencial + IgG/IgA/IgM/IgE."],
+      ["¿Qué dato hace pensar en defecto de complemento terminal?","Infecciones recurrentes por Neisseria."],
+      ["¿Qué prueba se usa para enfermedad granulomatosa crónica?","DHR por citometría de flujo."],
+      ["¿Qué vacunas evitarías si sospechas SCID?","Vacunas vivas hasta valoración especializada."],
+      ["¿Qué patrón orienta a defecto humoral?","Otitis/sinusitis/neumonía recurrente por bacterias encapsuladas."]
+    ];
+    quiz.forEach((q,i)=> quizGrid.innerHTML+=`<article class="card"><span class="pill">Pregunta ${i+1}</span><h3>${q[0]}</h3><p>${q[1]}</p></article>`);
+  </script>
+</body>
+</html>
